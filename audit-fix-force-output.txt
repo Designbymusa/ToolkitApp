@@ -1,0 +1,250 @@
+﻿node.exe : npm warn using --force Recommended protections disabled.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn using ...tions disabled. 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm warn audit Updating expo-splash-screen to 55.0.21, which is a SemVer major 
+change.
+npm warn audit Updating expo to 46.0.21, which is a SemVer major change.
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks 
+memory. Do not use it. Check out lru-cache if you want a good and tested way 
+to coalesce async requests by a key value, which is much more comprehensive 
+and powerful.
+npm warn deprecated osenv@0.1.5: This package is no longer supported.
+npm warn deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.18.6: 
+This proposal has been merged to the ECMAScript standard and thus this plugin 
+is no longer maintained. Please use 
+@babel/plugin-transform-nullish-coalescing-operator instead.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer 
+supported
+npm warn deprecated @babel/plugin-proposal-optional-catch-binding@7.18.6: This 
+proposal has been merged to the ECMAScript standard and thus this plugin is no 
+longer maintained. Please use @babel/plugin-transform-optional-catch-binding 
+instead.
+npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This 
+proposal has been merged to the ECMAScript standard and thus this plugin is no 
+longer maintained. Please use @babel/plugin-transform-class-properties instead.
+npm warn deprecated @babel/plugin-proposal-optional-chaining@7.21.0: This 
+proposal has been merged to the ECMAScript standard and thus this plugin is no 
+longer maintained. Please use @babel/plugin-transform-optional-chaining 
+instead.
+npm warn deprecated @npmcli/move-file@1.1.2: This functionality has been moved 
+to @npmcli/fs
+npm warn deprecated @babel/plugin-proposal-async-generator-functions@7.20.7: 
+This proposal has been merged to the ECMAScript standard and thus this plugin 
+is no longer maintained. Please use 
+@babel/plugin-transform-async-generator-functions instead.
+npm warn deprecated rimraf@2.4.5: Rimraf versions prior to v4 are no longer 
+supported
+npm warn deprecated glob@6.0.4: Old versions of glob are not supported, and 
+contain widely publicized security vulnerabilities, which have been fixed in 
+the current version. Please update. Support for old versions may be purchased 
+(at exorbitant rates) by contacting i@izs.me
+npm warn deprecated @babel/plugin-proposal-object-rest-spread@7.20.7: This 
+proposal has been merged to the ECMAScript standard and thus this plugin is no 
+longer maintained. Please use @babel/plugin-transform-object-rest-spread 
+instead.
+npm warn deprecated sudo-prompt@9.1.1: Package no longer supported. Contact 
+Support at https://www.npmjs.com/support for more info.
+npm warn deprecated metro-react-native-babel-preset@0.72.3: Use 
+@react-native/babel-preset instead
+npm warn deprecated glob@7.1.6: Old versions of glob are not supported, and 
+contain widely publicized security vulnerabilities, which have been fixed in 
+the current version. Please update. Support for old versions may be purchased 
+(at exorbitant rates) by contacting i@izs.me
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For 
+ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 
+(but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @xmldom/xmldom@0.7.13: this version has critical issues, 
+please update to the latest version
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and 
+contain widely publicized security vulnerabilities, which have been fixed in 
+the current version. Please update. Support for old versions may be purchased 
+(at exorbitant rates) by contacting i@izs.me
+npm warn deprecated uuid@7.0.3: uuid@10 and below is no longer supported.  For 
+ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 
+(but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For 
+ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 
+(but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For 
+ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 
+(but be aware this version will likely be deprecated in 2028).
+
+added 458 packages, removed 39 packages, changed 44 packages, and audited 1047 packages in 1m
+
+134 packages are looking for funding
+  run `npm fund` for details
+
+# npm audit report
+
+@xmldom/xmldom  <=0.8.12
+Severity: high
+xmldom: XML injection via unsafe CDATA serialization allows attacker-controlled markup insertion - https://github.com/advisories/GHSA-wh4c-j3r5-mjhp
+xmldom: Uncontrolled recursion in XML serialization leads to DoS - https://github.com/advisories/GHSA-2v35-w6hq-6mfw
+xmldom has XML injection through unvalidated DocumentType serialization - https://github.com/advisories/GHSA-f6ww-3ggp-fr8h
+xmldom has XML node injection through unvalidated processing instruction serialization - https://github.com/advisories/GHSA-x6wf-f3px-wcqx
+xmldom has XML node injection through unvalidated comment serialization - https://github.com/advisories/GHSA-j759-j44w-7fr8
+fix available via `npm audit fix --force`
+Will install expo@56.0.11, which is a breaking change
+node_modules/@xmldom/xmldom
+  @expo/plist  <=0.0.1-canary-20240418-8d74597 || 0.0.14 - 0.2.2
+  Depends on vulnerable versions of @xmldom/xmldom
+  node_modules/@expo/plist
+    @expo/cli  <=0.0.0-canary-20231123-1b19f96-4 || 0.0.1-canary-20231125-d600e44 - 0.23.0-canary-20250122-166c2cb || 1.0.0-canary-20240927-ab8a962 - 1.0.0-canary-20250305-0af9ad2
+    Depends on vulnerable versions of @expo/config
+    Depends on vulnerable versions of @expo/config-plugins
+    Depends on vulnerable versions of @expo/dev-server
+    Depends on vulnerable versions of @expo/metro-config
+    Depends on vulnerable versions of @expo/plist
+    Depends on vulnerable versions of @expo/prebuild-config
+    Depends on vulnerable versions of @expo/rudder-sdk-node
+    Depends on vulnerable versions of cacache
+    Depends on vulnerable versions of send
+    Depends on vulnerable versions of tar
+    Depends on vulnerable versions of uuid
+    node_modules/@expo/cli
+      expo  <=52.0.4
+      Depends on vulnerable versions of @expo/cli
+      Depends on vulnerable versions of expo-asset
+      Depends on vulnerable versions of expo-constants
+      Depends on vulnerable versions of expo-file-system
+      Depends on vulnerable versions of uuid
+      node_modules/expo
+    @expo/config-plugins  *
+    Depends on vulnerable versions of @expo/plist
+    Depends on vulnerable versions of xcode
+    Depends on vulnerable versions of xml2js
+    node_modules/@expo/config-plugins
+    node_modules/expo-splash-screen/node_modules/@expo/config-plugins
+      @expo/config  <=0.0.1-canary-20240418-8d74597 || >=3.3.23-alpha.0
+      Depends on vulnerable versions of @expo/config-plugins
+      Depends on vulnerable versions of @expo/config-plugins
+      Depends on vulnerable versions of semver
+      node_modules/@expo/config
+      node_modules/@expo/metro-config/node_modules/@expo/config
+      node_modules/expo-splash-screen/node_modules/@expo/config
+        @expo/metro-config  0.1.49-alpha.0 - 0.9.0
+        Depends on vulnerable versions of @expo/config
+        node_modules/@expo/metro-config
+          @expo/dev-server  *
+          Depends on vulnerable versions of @expo/bunyan
+          Depends on vulnerable versions of @expo/metro-config
+          Depends on vulnerable versions of body-parser
+          Depends on vulnerable versions of semver
+          node_modules/@expo/dev-server
+        @expo/prebuild-config  *
+        Depends on vulnerable versions of @expo/config
+        Depends on vulnerable versions of @expo/config
+        Depends on vulnerable versions of @expo/config-plugins
+        Depends on vulnerable versions of @expo/config-plugins
+        Depends on vulnerable versions of @expo/image-utils
+        Depends on vulnerable versions of semver
+        Depends on vulnerable versions of xml2js
+        node_modules/@expo/prebuild-config
+        node_modules/expo-splash-screen/node_modules/@expo/prebuild-config
+          expo-splash-screen  <=0.0.1-canary-20240418-8d74597 || 0.11.0 - 56.0.0-canary-20260506-964f25d
+          Depends on vulnerable versions of @expo/prebuild-config
+          node_modules/expo-splash-screen
+        expo-constants  <=0.0.1-canary-20240418-8d74597 || 2.0.0-rc.0 - 2.0.1 || 9.1.0 - 15.4.0 || 18.0.14-canary-20260119-17896bf - 18.1.0-canary-20260113-4879b86
+        Depends on vulnerable versions of @expo/config
+        Depends on vulnerable versions of uuid
+        node_modules/expo-asset/node_modules/expo-constants
+        node_modules/expo/node_modules/expo-constants
+          expo-asset  <=0.0.1-canary-20240418-8d74597 || 2.0.0-rc.0 - 2.1.0-alpha.7 || 8.6.1 - 8.14.0
+          Depends on vulnerable versions of expo-constants
+          Depends on vulnerable versions of expo-file-system
+          node_modules/expo-asset
+      expo-file-system  <=0.0.1-canary-20240418-8d74597 || 8.1.0 - 16.0.0
+      Depends on vulnerable versions of @expo/config-plugins
+      Depends on vulnerable versions of uuid
+      node_modules/expo-file-system
+
+body-parser  <=1.20.2
+Severity: high
+body-parser vulnerable to denial of service when url encoding is enabled - https://github.com/advisories/GHSA-qwcr-r2fm-qrc7
+Depends on vulnerable versions of qs
+fix available via `npm audit fix`
+node_modules/body-parser
+
+
+qs  <=6.14.1
+Severity: high
+qs vulnerable to Prototype Pollution - https://github.com/advisories/GHSA-hrpp-h998-j3pp
+qs's arrayLimit bypass in comma parsing allows denial of service - https://github.com/advisories/GHSA-w7fw-mjwx-w883
+qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion - https://github.com/advisories/GHSA-6rw7-vpxm-498p
+fix available via `npm audit fix`
+node_modules/qs
+
+semver  7.0.0 - 7.5.1
+Severity: high
+semver vulnerable to Regular Expression Denial of Service - https://github.com/advisories/GHSA-c2qf-rxjj-qqgw
+fix available via `npm audit fix --force`
+Will install expo@56.0.11, which is a breaking change
+node_modules/@expo/config/node_modules/semver
+node_modules/@expo/dev-server/node_modules/semver
+node_modules/@expo/image-utils/node_modules/semver
+node_modules/@expo/metro-config/node_modules/semver
+node_modules/@expo/prebuild-config/node_modules/semver
+  @expo/image-utils  <=0.0.1-canary-20240109-93608d8 || 0.3.10-alpha.0 - 0.4.2
+  Depends on vulnerable versions of semver
+  node_modules/@expo/image-utils
+
+send  <0.19.0
+send vulnerable to template injection that can lead to XSS - https://github.com/advisories/GHSA-m6fv-jmcg-4jfg
+fix available via `npm audit fix --force`
+Will install expo@56.0.11, which is a breaking change
+node_modules/@expo/cli/node_modules/send
+
+tar  <=7.5.10
+Severity: high
+node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal - https://github.com/advisories/GHSA-34x7-hfp2-rc4v
+node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization - https://github.com/advisories/GHSA-8qq5-rm4j-mr97
+Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in node-tar Extraction - https://github.com/advisories/GHSA-83g3-92jg-28cx
+tar has Hardlink Path Traversal via Drive-Relative Linkpath - https://github.com/advisories/GHSA-qffp-2rhf-9h96
+node-tar Symlink Path Traversal via Drive-Relative Linkpath - https://github.com/advisories/GHSA-9ppj-qmqm-q256
+Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS - https://github.com/advisories/GHSA-r6q2-hw4h-h46w
+fix available via `npm audit fix --force`
+Will install expo@56.0.11, which is a breaking change
+node_modules/tar
+  cacache  14.0.0 - 18.0.4
+  Depends on vulnerable versions of tar
+  node_modules/cacache
+
+uuid  <11.1.1
+Severity: moderate
+uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided - https://github.com/advisories/GHSA-w5hq-g745-h8pq
+fix available via `npm audit fix --force`
+Will install expo@56.0.11, which is a breaking change
+node_modules/@expo/bunyan/node_modules/uuid
+node_modules/@expo/rudder-sdk-node/node_modules/uuid
+node_modules/uuid
+node_modules/xcode/node_modules/uuid
+  @expo/bunyan  >=3.0.0
+  Depends on vulnerable versions of uuid
+  node_modules/@expo/bunyan
+    @expo/rudder-sdk-node  *
+    Depends on vulnerable versions of @expo/bunyan
+    Depends on vulnerable versions of uuid
+    node_modules/@expo/rudder-sdk-node
+  xcode  >=0.9.2
+  Depends on vulnerable versions of uuid
+  node_modules/xcode
+
+xml2js  <0.5.0
+Severity: moderate
+xml2js is vulnerable to prototype pollution - https://github.com/advisories/GHSA-776f-qx25-q3cc
+fix available via `npm audit fix --force`
+Will install expo@56.0.11, which is a breaking change
+node_modules/xml2js
+
+25 vulnerabilities (1 low, 8 moderate, 15 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
