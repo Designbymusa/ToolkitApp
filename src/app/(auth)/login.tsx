@@ -3,11 +3,9 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
-// 👇 EXPORT DEFAULT LAZMI HAI (Is se Expo ka Red/Yellow error khatam ho jayega)
 export default function LoginScreen() {
-  const router = useRouter();
+  const router = useRouter(); // ✅ Sirf aik dafa yahan initialize kiya
 
-  // 👇 1. Yahan States bana dein taaki VS Code ke dono errors khatam ho jayein
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -24,14 +22,14 @@ export default function LoginScreen() {
       const response = await axios.post('http://192.168.100.117:5000/api/auth/login', {
         email: email,
         password: password,
-      });
+      }); // ✅ Axios request yahan khatam ho gayi
 
+      // 👇 Jab backend se 200 OK (Success) aaye toh yeh chale:
       if (response.status === 200) {
-        Alert.alert('Success', 'Logged in successfully! 🎉');
         console.log("Token received:", response.data.token);
         
-        // Login hone ke baad agar dashboard par jana ho:
-        // router.replace('/dashboard'); 
+        // 🔥 Yeh raha jadu! Ab user direct Dashboard par jump karega
+        router.replace('/dashboard'); 
       }
     } catch (error: any) {
       console.log("❌ LOGIN ERROR:", error.response?.data || error.message);
