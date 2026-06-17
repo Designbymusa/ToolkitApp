@@ -2,10 +2,12 @@ import axios from 'axios';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useDispatch } from 'react-redux'; // 👈 Redux dispatch import kiya
+import { loginSuccess } from '../../redux/authSlice'; // 👈 Auth action import kiya (path confirm kar lena)
 
 export default function LoginScreen() {
-  const router = useRouter(); // ✅ Sirf aik dafa yahan initialize kiya
-
+  const router = useRouter(); 
+  const dispatch = useDispatch(); // ✅ Redux dispatch initialize kiya
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -19,16 +21,22 @@ export default function LoginScreen() {
     try {
       console.log("✈️ Sending login request for:", email);
       
-      const response = await axios.post('http://192.168.100.117:5000/api/auth/login', {
+      const response = await axios.post('http://192.168.100.117:5007/api/auth/login', {
         email: email,
         password: password,
-      }); // ✅ Axios request yahan khatam ho gayi
+      }); 
 
       // 👇 Jab backend se 200 OK (Success) aaye toh yeh chale:
       if (response.status === 200) {
         console.log("Token received:", response.data.token);
         
-        // 🔥 Yeh raha jadu! Ab user direct Dashboard par jump karega
+        // 🔥 REDUX MAGIC: User ka data aur Token store mein save karwa rahe hain
+        dispatch(loginSuccess({
+          user: response.data.user || { id: '1', name: 'Musa', email: email }, // Agar backend se user object aa raha hai, nahi toh fallback
+          token: response.data.token
+        }));
+
+        // 🔥 Ab user direct Dashboard par jump karega aur token save rahega
         router.replace('/dashboard'); 
       }
     } catch (error: any) {

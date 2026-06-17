@@ -1,7 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
-const User = require('../models/User'); // Humne jo model banaya tha
+const jwt = require('jsonwebtoken'); // 👈 Asli JWT Token banane ke liye import kiya
+const User = require('../models/User'); 
+
+// JWT Secret (Agar aapne .env mein nahi banaya toh yeh fallback chalega)
+const JWT_SECRET = process.env.JWT_SECRET || "Musa_Secret_Key_12345";
 
 // ==========================================
 // 🚀 1. REAL REGISTER ROUTE
@@ -9,21 +13,16 @@ const User = require('../models/User'); // Humne jo model banaya tha
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password } = req.body;
-
     console.log("📥 Backend par register request aayi:", { name, email });
 
-    // Check karo user pehle se register toh nahi hai
     const userExists = await User.findOne({ email });
     if (userExists) {
-      console.log("⚠️ Register Fail: Email pehle se maujood hai.");
       return res.status(400).json({ message: 'Email already exists!' });
     }
 
-    // Password ko Hash (Encrypt) karo
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Naya User database mein save karo
     const newUser = new User({
       name,
       email,
@@ -33,9 +32,12 @@ router.post('/register', async (req, res) => {
     await newUser.save();
     console.log("💾 User Successfully Saved in MongoDB! 🎉");
 
+    // ✅ ASLI JWT TOKEN GENERATE KIYA REGISTER PAR
+    const token = jwt.sign({ id: newUser._id }, JWT_SECRET, { expiresIn: '7d' });
+
     return res.status(201).json({
       message: "User registered successfully! 🚀",
-      token: "real-database-user-created-token" 
+      token: token 
     });
 
   } catch (error) {
@@ -50,28 +52,26 @@ router.post('/register', async (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-
     console.log("📥 Login request aayi hai:", { email });
 
-    // Check karo user database mein hai ya nahi
     const user = await User.findOne({ email });
     if (!user) {
-      console.log("⚠️ Login Fail: Email nahi mila.");
       return res.status(400).json({ message: 'Invalid Email or Password!' });
     }
 
-    // Password match karo
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      console.log("⚠️ Login Fail: Password galat hai.");
       return res.status(400).json({ message: 'Invalid Email or Password!' });
     }
 
     console.log(`🔓 User [${user.name}] successfully logged in! 🎉`);
 
+    // ✅ ASLI JWT TOKEN GENERATE KIYA LOGIN PAR (User ID encode kar di)
+    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '7d' });
+
     return res.status(200).json({
       message: "Login successful! Welcome back 🚀",
-      token: "real-database-login-token",
+      token: token, // 👈 Ab real encrypted string jayegi mobile app ke paas
       user: {
         id: user._id,
         name: user.name,

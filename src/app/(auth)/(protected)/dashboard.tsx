@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context'; // 👈 Yeh import hona zaroori tha!
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Dashboard() {
   const router = useRouter();
 
   const handleLogout = () => {
-    console.log("👋 Logging out...");
+    console.log(" Logging out...");
     router.replace('/login');
   };
 
@@ -19,9 +19,17 @@ export default function Dashboard() {
 
       <View style={styles.body}>
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>🚀 Authentication Status</Text>
+          <Text style={styles.cardTitle}> Authentication Status</Text>
           <Text style={styles.cardStatus}>100% Connected to MongoDB Database</Text>
         </View>
+
+        {/* 👇 YAHAN PAR BUTTON ADD KIYA HAI */}
+        <TouchableOpacity 
+          style={styles.notesButton} 
+          onPress={() => router.push('/notes')}
+        >
+          <Text style={styles.notesButtonText}>Go to Notes 📝</Text>
+        </TouchableOpacity>
 
         <Text style={styles.infoText}>
           Aapka authentication system bilkul sahi chal raha hai. Ab hum yahan aapke AI features, task manager aur baaki tools ka dashboard design karenge!
@@ -38,7 +46,7 @@ export default function Dashboard() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212', // Dark theme look
+    backgroundColor: '#121212', 
     padding: 20,
   },
   header: {
@@ -52,7 +60,7 @@ const styles = StyleSheet.create({
   },
   subText: {
     fontSize: 16,
-    color: '#BB86FC', // Nice accent color
+    color: '#BB86FC', 
     marginTop: 5,
   },
   body: {
@@ -77,7 +85,26 @@ const styles = StyleSheet.create({
   },
   cardStatus: {
     fontSize: 14,
-    color: '#4CAF50', // Green success color
+    color: '#4CAF50', 
+  },
+  /* 👇 NOTES BUTTON KI STYLES */
+  notesButton: {
+    backgroundColor: '#BB86FC', // Accent Purple color
+    padding: 16,
+    borderRadius: 12,
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 25,
+    shadowColor: '#BB86FC',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 5, // Android par shadow ke liye
+  },
+  notesButtonText: {
+    color: '#121212', // Dark text matching theme
+    fontSize: 16,
+    fontWeight: 'bold',
   },
   infoText: {
     fontSize: 15,

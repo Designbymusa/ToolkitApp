@@ -16,7 +16,7 @@ export default function RegisterScreen() {
     }
 
     try {
-      const response = await axios.post('http://192.168.100.117:5000/api/auth/register', {
+      const response = await axios.post('http://192.168.100.117:5007/api/auth/register', {
         name,
         email,
         password,
